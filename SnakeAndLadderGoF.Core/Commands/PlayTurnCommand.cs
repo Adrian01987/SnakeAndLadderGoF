@@ -18,14 +18,13 @@ public class PlayTurnCommand(Game context) : ICommand
 
         int targetPosition = _context.Board.GetTargetPosition(currentPlayer.Position, roll);
 
-        int positionBeforeSpecial = targetPosition;
         currentPlayer.Position = targetPosition;
         _context.OnGameEvent(GameEventType.PlayerMoved, currentPlayer, roll);
 
         ISquare finalSquare = _context.Board.GetSquare(currentPlayer.Position);
         finalSquare.LandOn(currentPlayer);
 
-        if (currentPlayer.Position != positionBeforeSpecial)
+        if (currentPlayer.Position != targetPosition)
         {
             _context.OnGameEvent(GameEventType.PlayerLandedOnSpecial, currentPlayer);
         }
@@ -34,7 +33,6 @@ public class PlayTurnCommand(Game context) : ICommand
         {
             _context.OnGameEvent(GameEventType.GameWon, currentPlayer);
             _context.SetState(new GameOverState());
-            //_context.PlayTurn();
         }
         else
         {

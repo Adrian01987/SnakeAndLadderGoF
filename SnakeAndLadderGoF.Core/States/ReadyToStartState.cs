@@ -8,6 +8,5 @@ public class ReadyToStartState : IGameState
     {
         context.OnGameEvent(GameEventType.GameStarted);
         context.SetState(new InProgressState());
-        //context.PlayTurn();
     }
 }
